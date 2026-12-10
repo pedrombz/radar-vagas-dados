@@ -17,7 +17,7 @@ import structlog
 _SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("Google API Key", re.compile(r"\bAIza[0-9A-Za-z_-]{30,}\b")),
     ("Google Cloud Key", re.compile(r"\bAQ\.[0-9A-Za-z_-]{30,}\b")),
-    ("Telegram Bot Token", re.compile(r"\b\d{8,12}:[A-Za-z0-9_-]{30,}\b")),
+    ("Telegram Bot Token", re.compile(r"(?<!\d)\d{8,12}:[A-Za-z0-9_-]{30,}\b")),
     ("GitHub Token", re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{24,}\b")),
 ]
 
