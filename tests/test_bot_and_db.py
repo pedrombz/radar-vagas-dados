@@ -33,7 +33,7 @@ class FakeTelegramVagasBot(TelegramVagasBot):
 def _setup(tmp_path: Path) -> tuple[JobRadarService, FakeTelegramVagasBot]:
     settings = Settings(
         telegram_bot_token="123456:TEST",
-        telegram_chat_id="9289443666",
+        telegram_chat_id="987654321",
         gemini_api_key="",
         ai_summary_enabled=False,
         data_dir=tmp_path / "data",
@@ -99,9 +99,9 @@ def test_dedup_and_telegram_bot_full_workflow(tmp_path: Path) -> None:
     assert unauth["reason"] == "unauthorized"
 
     # 4. Authorized /top, /perfil, /metricas
-    res_top = bot.handle_update({"message": {"chat": {"id": 9289443666}, "text": "/top"}}, svc)
+    res_top = bot.handle_update({"message": {"chat": {"id": 987654321}, "text": "/top"}}, svc)
     assert res_top["count"] == 2
-    bot.handle_update({"message": {"chat": {"id": 9289443666}, "text": "/perfil"}}, svc)
+    bot.handle_update({"message": {"chat": {"id": 987654321}, "text": "/perfil"}}, svc)
     assert any("Fortaleza - CE" in m["text"] for m in bot.sent_messages)
 
     # 5. Inline callbacks: save, apply, mute company
@@ -110,7 +110,7 @@ def test_dedup_and_telegram_bot_full_workflow(tmp_path: Path) -> None:
             "callback_query": {
                 "id": "cb1",
                 "data": "save:job_remoto_1",
-                "message": {"chat": {"id": 9289443666}},
+                "message": {"chat": {"id": 987654321}},
             }
         },
         svc,
@@ -123,7 +123,7 @@ def test_dedup_and_telegram_bot_full_workflow(tmp_path: Path) -> None:
             "callback_query": {
                 "id": "cb2",
                 "data": "apply:job_fortal_2",
-                "message": {"chat": {"id": 9289443666}},
+                "message": {"chat": {"id": 987654321}},
             }
         },
         svc,
@@ -136,7 +136,7 @@ def test_dedup_and_telegram_bot_full_workflow(tmp_path: Path) -> None:
             "callback_query": {
                 "id": "cb3",
                 "data": "mute:job_remoto_1",
-                "message": {"chat": {"id": 9289443666}},
+                "message": {"chat": {"id": 987654321}},
             }
         },
         svc,
@@ -144,7 +144,7 @@ def test_dedup_and_telegram_bot_full_workflow(tmp_path: Path) -> None:
     assert "stone" in svc.db.get_ignored_companies()
 
     # 6. /salvas, /aplicadas, /metricas reflect accurate funnel
-    res_app = bot.handle_update({"message": {"chat": {"id": 9289443666}, "text": "/aplicadas"}}, svc)
+    res_app = bot.handle_update({"message": {"chat": {"id": 987654321}, "text": "/aplicadas"}}, svc)
     assert res_app["count"] == 1
-    bot.handle_update({"message": {"chat": {"id": 9289443666}, "text": "/metricas"}}, svc)
+    bot.handle_update({"message": {"chat": {"id": 987654321}, "text": "/metricas"}}, svc)
     assert any("Candidaturas: <code>1</code>" in m["text"] for m in bot.sent_messages)
