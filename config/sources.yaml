@@ -1,0 +1,96 @@
+# Public, Reliable Job Sources (Official JSON APIs — zero CAPTCHA/ToS scraping!)
+# Add any Greenhouse, Lever, Ashby, or GitHub Vagas board below anytime.
+
+greenhouse_boards:
+  # Brazil-first tech companies
+  - slug: "stone"
+    company: "Stone"
+    country_hint: "BR"
+  - slug: "quintoandar"
+    company: "QuintoAndar"
+    country_hint: "BR"
+  - slug: "gympass"
+    company: "Wellhub (Gympass)"
+    country_hint: "BR"
+  - slug: "ebanx"
+    company: "EBANX"
+    country_hint: "BR"
+  - slug: "vtex"
+    company: "VTEX"
+    country_hint: "BR"
+  - slug: "rdstation"
+    company: "RD Station"
+    country_hint: "BR"
+  - slug: "wildlifestudios"
+    company: "Wildlife Studios"
+    country_hint: "BR"
+  # Global / LATAM Remote tech companies hiring in Brazil
+  - slug: "brex"
+    company: "Brex"
+    country_hint: "LATAM"
+  - slug: "gitlab"
+    company: "GitLab"
+    country_hint: "GLOBAL"
+  - slug: "databricks"
+    company: "Databricks"
+    country_hint: "GLOBAL"
+  - slug: "stripe"
+    company: "Stripe"
+    country_hint: "GLOBAL"
+  - slug: "cloudflare"
+    company: "Cloudflare"
+    country_hint: "GLOBAL"
+  - slug: "mongodb"
+    company: "MongoDB"
+    country_hint: "GLOBAL"
+
+lever_boards:
+  - slug: "neon"
+    company: "Neon"
+    country_hint: "BR"
+  - slug: "kavak"
+    company: "Kavak"
+    country_hint: "LATAM"
+
+ashby_boards:
+  - slug: "notion"
+    company: "Notion"
+    country_hint: "GLOBAL"
+  - slug: "linear"
+    company: "Linear"
+    country_hint: "GLOBAL"
+  - slug: "ramp"
+    company: "Ramp"
+    country_hint: "GLOBAL"
+
+smartrecruiters_boards:
+  - slug: "BoschGroup"
+    company: "Bosch Brasil"
+    query: "dados"
+
+github_vagas_repos:
+  - repo: "backend-br/vagas"
+    label: "GitHub backend-br"
+  - repo: "qa-brasil/vagas"
+    label: "GitHub qa-brasil"
+
+public_remote_apis:
+  remotive: true
+  remoteok: true
+  jobicy: true
+
+# Optional Adzuna Brazil API (activated automatically if ADZUNA_APP_ID & ADZUNA_APP_KEY are in .env)
+adzuna_br:
+  queries:
+    - what: "estagio dados"
+      where: "Fortaleza"
+    - what: "analista de dados junior"
+      where: "Fortaleza"
+    - what: "engenharia de dados junior"
+      where: "Brasil"
+    - what: "cientista de dados junior"
+      where: "Brasil"
+    - what: "business intelligence junior"
+      where: "Fortaleza"
+    - what: "inteligencia artificial junior"
+      where: "Brasil"
